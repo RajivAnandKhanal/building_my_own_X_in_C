@@ -26,10 +26,19 @@ RST - Reset to default color
 // DEL means Delimiter
 // check this resources : https://linuxize.com/post/bash-split-string/
 
+
+
+typedef struct s_builtin{
+    const char *builtin_name;
+    int (*funcn)(char **);
+} t_builtin;
+
 void GetCwd(char *, size_t);
 void print_banner(void);
 void *Malloc_Size(size_t);
 void *Realloc_Size(void *ptr, size_t size);
 //  same as void *Realloc_Size(void *, size_t );
+void exit_function_wrapper();
+int cell_exit(char **);
 
 #endif

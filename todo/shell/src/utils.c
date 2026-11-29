@@ -42,3 +42,10 @@ void *Realloc_Size(void *ptr, size_t size){
     }
     return (new_ptr);
 }
+
+
+void exit_function_wrapper() 
+{
+    p(RED"Shutting down...\n"RST);
+	exit(EXIT_SUCCESS);
+}

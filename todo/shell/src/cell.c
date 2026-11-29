@@ -1,5 +1,27 @@
+#include"cell.h"
 
-#include "cell.h"
+t_builtin g_builtin[] =
+    {
+        {.builtin_name = "echo", .funcn = cell_echo};
+        {.builtin_name = "env", .funcn = cell_env};
+        {.builtin_name = "exit", .funcn = cell_exit};
+        {.builtin_name = NULL};
+}
+
+void cell_exec(char **args)
+{
+  int i = 0;
+  const char *curr;
+
+  while ((curr=g_builtin[i].builtin_name)){
+    if (!strcmp(curr,args[0])){
+      g_builtin[i].funcn(args);
+      return;
+    }
+    ++i;
+  }
+  cell_launch(args);
+}
 
 char **cell_split_line(char* line)
 {
@@ -27,7 +49,7 @@ char **cell_split_line(char* line)
   
   tokens[position] = NULL;
   
-  return NULL;
+  return tokens;
 }
 
 char *cell_read_line(void){
@@ -49,6 +71,7 @@ p(C"🐚 %s 🦠 $> ", cwd);
 
 if (getline(&buf, &bufsize, stdin) == -1)
 {
+  free(buf);
   buf = NULL;
 
   if (feof(stdin))
@@ -66,13 +89,14 @@ if (getline(&buf, &bufsize, stdin) == -1)
 
 
 
+
 // int main(int argc, char **argv){
 int main(){
 
   print_banner();
 
 
-       char * line;
+     char * line;
      char **args;
     
     
@@ -87,15 +111,15 @@ int main(){
  args =  cell_split_line(line);
 
  // loop to print all tokesn for testing purpose only 
- for (int i = 0; args[i];i++){
-   p("%s\n", args[i]);
- }
+//  for (int i = 0; args[i];i++){
+//    p("%s\n", args[i]);
+//  }
 
    // 3 exec
 
+ cell_exec(args);
 
-
-  //  free
+ //  free
  free(line);
  free(args);
 
